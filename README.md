@@ -1,2 +1,132 @@
-# HomeAssistantConfig
-How config HomeAssistant on Raspberry PI5
+# RaspPi5Config
+How config Raspberry PI5
+<h2>Modify fan behavior + touch Screan settings(1024*600) + overclock cpu/gpu:</h2>
+
+`sudo nano /boot/firmware/config.txt`
+</br>Add this to the end of file:</br>
+--------------------------------------------------------------------------
+```
+[all]
+hdmi_force_edid_audio=1
+max_usb_current=1
+hdmi_force_hotplug=1
+config_hdmi_boost=7
+hdmi_group=2
+hdmi_mode=87
+hdmi_drive=2
+display_rotate=0
+hdmi_timings=1024 1 50 18 50 600 1 15 3 15 0 0 0 60 0 40000000 3
+
+# FAN adjustment
+sudo nano /boot/firmware/config.txt to modify fan behavior.
+dtparam=fan_temp0=40000,fan_temp0_speed=74
+dtparam=fan_temp1=55000,fan_temp1_speed=109
+dtparam=fan_temp2=65000,fan_temp2_speed=180
+dtparam=fan_temp3=75000,fan_temp3_speed=255
+
+# cpu/gpu overclock
+arm_freq=2800
+gpu_freq=1000
+```
+###### fan_temp=cpu tempreature(40000 = 40C, etc.), fan_temp0_speed=fan speed(0-no rotation, 255-max speed)
+-------------------------------------------------------------------------
+<h2>set static ip for pi5</h2>
+
+```
+  nmcli connection show  (get by ssid and type-wifi DEVICE)
+  ip a (get from list by DEVICE your pi5 ip. example: inet 192.168.1.250/24)
+  sudo nmcli connection modify "Wired connection NAME(ssid)" wifi.cloned-mac-address permanent ipv4.addresses <pi5_ip>/24 ipv4.gateway 192.168.1.1 ipv4.dns "1.1.1.1 8.8.8.8" ipv4.method manual
+  sudo nmcli connection up "Wired connection NAME(ssid)"
+
+```
+<h2>router config</h2>
+
+- chanell -> 1, 6 or 11 (need for stable wifi connection)
+- Channel Width -> 20МГц (need for stable wifi connection)
+- add port forwarding 2222 to 22 for pi5 ip (need for sftp)
+
+```
+sudo nmcli connection modify "$(nmcli -t -f NAME connection show --active | head -n1)" 802-11-wireless.powersave 2 (disable powersave wifi module)
+sudo apt update && sudo apt full-upgrade -y (update  OS libs/packages)
+sudo rpi-eeprom-update -a (check and update 'BIOS' Pi5)
+```
+
+<h2>tailscale</h2>
+
+```
+curl -fsSL https://tailscale.com/install.sh | sh
+sudo tailscale up
+```
+<h4>tailscale key refresh</h4>
+
+```
+sudo tailscale up --force-reauth
+tailscale status
+```
+<h2>Wifi info commands</h2>
+
+```
+iw dev wlan0 get power_save
+iw dev wlan0 link
+```
+<h2>Stress test</h2>
+
+```
+curl -sSL https://raw.githubusercontent.com/cmd0s/Pi-Under-Pressure/main/install.sh | bash
+pi-under-pressure --duration 10m -V
+```
+<h2>Another stress test with video</h2>
+
+```
+sudo apt update && sudo apt install -y stress-ng glmark2-es2-wayland
+stress-ng --cpu 4 --cpu-method matrixprod --timeout 600s & vblank_mode=0 glmark2-es2-wayland  -s 2524x2440  --run-forever
+killall stress-ng        --->> stop test
+```
+<h2>SFTP</h2>
+
+Enable SSH: Open terminal, run `sudo raspi-config`, navigate to `Interfacing Options`, then `SSH`, and select `Yes`.
+Verify IP Address: Run `hostname -I` to get your Raspberry Pi’s local IP address(1st in a row).
+Create a Dedicated SFTP User (Optional, Recommended): To restrict access to a specific folder, create a new user:
+```
+sudo adduser <sftpuser>
+sudo passwd <sftpuser>
+```
+Configure Directory Access: Create a folder to share and restrict the user (chroot) for security:
+```
+sudo mkdir -p /home/sftpuser/files
+sudo chown -R root:root /home/sftpuser
+sudo chmod -R 755 /home/sftpuser
+sudo chown sftpuser:sftpuser /home/sftpuser/files
+```		
+Connect: Open your SFTP client (e.g., FileZilla), set the protocol to SFTP, enter the router IP address, pi5 sftp user - username and password,  forwarding port 2222
+
+-----------------
+Strict Security: Chroot Isolation (SFTP Only)
+```
+sudo nano /etc/ssh/sshd_config
+```
+Append this block to the bottom of the file to force SFTP isolation:
+```
+Match User sftpuser
+    ChrootDirectory %h
+    ForceCommand internal-sftp
+    AllowTcpForwarding no
+    X11Forwarding no
+```
+<h2>waydroid install</h2>
+
+install pi-apps: `wget -qO- https://raw.githubusercontent.com/Botspot/pi-apps/master/install | bash` </br>
+after installation pi-apps:  > pi-apps -> Tools -> Emulation -> Waydroid(click install) </br>
+after installation Waydroid: `sudo waydroid shell wm density 150`
+
+<h2>Docker install</h2>
+
+```
+curl -fsSL https://get.docker.com -o get-docker.sh
+sudo sh get-docker.sh
+```
+```
+sudo nano /boot/firmware/cmdline.txt
+```
+This need for `docker stats`. At the end of file, same row, whitespace, add, then reboot:</br>
+	`cgroup_enable=cpuset cgroup_enable=memory cgroup_memory=1`
