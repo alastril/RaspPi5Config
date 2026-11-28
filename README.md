@@ -140,10 +140,11 @@ sudo usermod -aG docker $USER
 newgrp docker
 docker --version
 docker compose version
+docker stats --no-stream
 mkdir -p ~/smarthome/{homeassistant,mosquitto/config,mosquitto/data,mosquitto/log}
 cd ~/smarthome
 ```
-copy docker-compose.yml file to `~/smarthome/` or another folder where home assistant folder
+copy docker-compose.yml file to `~/smarthome/` or another folder where home assistant folder and run `cd ~/smarthome`, `docker compose up -d`
 
 <h4>mosquitto config</h4>
 
@@ -166,10 +167,19 @@ sudo chown -R 1883:1883 mosquitto/
 sudo chmod 0700 mosquitto/config/pwfile
 docker compose restart mosquito
 ```
+
+<h2>go2rtc config</h2>
+
+1. got to <http://ip_pi5:1984/config.html>
+2. add from file `go2rtc config.yaml` part `#go2rtc server config` (this config for one device with 2 cameras) to editor, save and restart
+3. After previous steps, in main page you shoud able to see two row with okam_cam1 and okam_cam2. click on "stream" see video.
+
 <h4>Home Assistant config</h4>
+
 1. http://<IP_Pi5>:8123 - create account
 2. settings -> marketplace -> Victron MQTT Integration - install
 3. settings -> marketplace -> WebRTC Camera - install
 4. settings -> marketplace -> MQTT - install
+   
+For all extensions during configuration set ip -> pi5_ip, ports from docker-compose.yaml file
 
-docker stats --no-stream
