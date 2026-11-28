@@ -1,5 +1,36 @@
+#go2rtc server config
 streams:
   okam_cam1:
     - rtsp://user:pass@camera_ip:10554/tcp/av0_0
   okam_cam2:
     - rtsp://admin:123456@192.168.1.14:10555/tcp/av0_0
+#go2rtc server config END
+
+
+#Home Assistant
+#home assistant card №1
+type: custom:webrtc-camera
+streams:
+  - name: NAME_ocam1
+    url: okam_cam1
+    mode: webrtc
+ptz:
+  service: onvif.ptz
+  data_left:
+    command: LEFT
+  data_right:
+    command: RIGHT
+  data_up:
+    command: UP
+  data_down:
+    command: DOWN
+ui: true
+muted: true
+#home assistant card №2
+type: custom:webrtc-camera
+streams:
+  - name: объектив
+    url: okam_cam2
+    mode: webrtc
+ui: true
+muted: true    
