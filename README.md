@@ -44,6 +44,7 @@ gpu_freq=1000
 - chanell -> 1, 6 or 11 (need for stable wifi connection)
 - Channel Width -> 20МГц (need for stable wifi connection)
 - add port forwarding 2222 to 22 for pi5 ip (need for sftp)
+- add port forwarding 8124 to 8123 for pi5 ip (need for HomeAssistant)
 
 ```
 sudo nmcli connection modify "$(nmcli -t -f NAME connection show --active | head -n1)" 802-11-wireless.powersave 2 (disable powersave wifi module)
@@ -56,6 +57,8 @@ sudo rpi-eeprom-update -a (check and update 'BIOS' Pi5)
 ```
 curl -fsSL https://tailscale.com/install.sh | sh
 sudo tailscale up
+sudo tailscale set --netfilter-mode=off
+sudo systemctl stop tailscaled
 ```
 <h4>tailscale key refresh</h4>
 
@@ -130,3 +133,43 @@ sudo nano /boot/firmware/cmdline.txt
 ```
 This need for `docker stats`. At the end of file, same row, whitespace, add, then reboot:</br>
 	`cgroup_enable=cpuset cgroup_enable=memory cgroup_memory=1`
+<h2>Home Assistant</h2>
+
+```
+sudo usermod -aG docker $USER
+newgrp docker
+docker --version
+docker compose version
+mkdir -p ~/smarthome/{homeassistant,mosquitto/config,mosquitto/data,mosquitto/log}
+cd ~/smarthome
+```
+copy docker-compose.yml file to `~/smarthome/` or another folder where home assistant folder
+
+<h4>mosquitto config</h4>
+
+```
+cat << 'EOF' > mosquitto/config/mosquitto.conf
+	listener 1883
+	allow_anonymous false
+	password_file /mosquitto/config/pwfile
+	persistence true
+	persistence_location /mosquitto/data/
+	EOF
+sudo chown -R 1000:1000 ~/smarthome/homeassistant
+cd ~/smarthome
+touch mosquitto/config/pwfile
+sudo chown -R 1883:1883 mosquitto/
+sudo chmod 0700 mosquitto/config/pwfile
+docker compose up -d
+docker exec -it mosquitto mosquitto_passwd -c /mosquitto/config/pwfile mqtt_user 1234
+sudo chown -R 1883:1883 mosquitto/
+sudo chmod 0700 mosquitto/config/pwfile
+docker compose restart mosquito
+```
+<h4>Home Assistant config</h4>
+1. http://<IP_Pi5>:8123 - create account
+2. settings -> marketplace -> Victron MQTT Integration - install
+3. settings -> marketplace -> WebRTC Camera - install
+4. settings -> marketplace -> MQTT - install
+
+docker stats --no-stream
