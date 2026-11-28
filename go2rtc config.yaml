@@ -29,7 +29,7 @@ muted: true
 #home assistant card №2
 type: custom:webrtc-camera
 streams:
-  - name: объектив
+  - name: NAME_ocam2
     url: okam_cam2
     mode: webrtc
 ui: true
