@@ -1,0 +1,17 @@
+services:
+  adguardhome:
+    image: adguard/adguardhome:latest
+    container_name: adguardhome
+    restart: unless-stopped
+    ports:
+      - "192.168.1.190:53:53/tcp"
+      - "192.168.1.190:53:53/udp"
+      - "3000:3000/tcp" # port for 1st setup (after set settings using - 8088)
+      - "8088:80/tcp"   # main port after setup AdGuard Home
+    volumes:
+      - ./work:/opt/adguardhome/work
+      - ./conf:/opt/adguardhome/conf
+    deploy:
+      resources:
+        limits:
+          memory: 128M
