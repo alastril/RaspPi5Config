@@ -189,3 +189,12 @@ For all extensions during configuration set ip -> pi5_ip, ports from docker-comp
 2. Copy from current project `RaspPi5Config/Dockge/docker-compose.yml` to `~/Dockge/`. Go to `RaspPi5Config/Dockge/` folder, run `cp docker-compose.yml ~/Dockge/`
 3. Go to `~/Dockge/` and run `docker compose up -d`
 4. Add new panel for HASS. URL Dockage: <http://pi5_ip:5001/>
+
+<h2>Adguard Home</h2>
+
+1. Copy `RaspPi5Config/Adguard/docker-compose.yml` to adguard folder for example `adguard` or you can log in to `Dockge` and create new Stack by copy all from `docker-compose.yml`.
+2. Go to <http://pi5_ip:3000> and make setup(all ports: 80, 53 leave the same).
+3. Go to <http://pi5_ip:8088> , now you can config network. Set DNS ratelimit - 100.
+4. Got Router DNS-config. Set primary DNS - `pi5_ip`, secondary DNS - default(blank or 0.0.0.0).
+5. Add to HASS panel <http://pi5_ip:8088/#/dashboard>
+6. For win11 get new dns from router, run in cmd `ipconfig /flushdns`, `ipconfig /release && ipconfig /renew`. linux - `sudo nmcli device reapply <DEVICE>`(example: DEVICE - wlan0). For pi5 where Adguard run, no needed.
