@@ -183,3 +183,9 @@ docker compose restart mosquito
    
 For all extensions during configuration set ip -> pi5_ip, ports from docker-compose.yaml file
 
+<h2>Dockge(docker manager)</h2>
+
+1. Create in root user folder Dockge `mkdir -p ~/Dockge/dockge_data`
+2. Copy from current project `RaspPi5Config/Dockge/docker-compose.yml` to `~/Dockge/`. Go to `RaspPi5Config/Dockge/` folder, run `cp docker-compose.yml ~/Dockge/`
+3. Go to `~/Dockge/` and run `docker compose up -d`
+4. Add new panel for HASS. URL Dockage: <http://pi5_ip:5001/>
