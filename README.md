@@ -198,3 +198,9 @@ For all extensions during configuration set ip -> pi5_ip, ports from docker-comp
 4. Got Router DNS-config. Set primary DNS - `pi5_ip`, secondary DNS - default(blank or 0.0.0.0).
 5. Add to HASS panel <http://pi5_ip:8088/#/dashboard>
 6. For win11 get new dns from router, run in cmd `ipconfig /flushdns`, `ipconfig /release && ipconfig /renew`. linux - `sudo nmcli device reapply <DEVICE>`(example: DEVICE - wlan0). For pi5 where Adguard run, no needed.
+
+<h2>Dozzle</h2>
+
+1. Copy `RaspPi5Config/Dozzle/docker-compose.yml` to adguard folder for example `dozzle` or you can log in to `Dockge` and create new Stack by copy all from `docker-compose.yml`.
+2. Go to <http://pi5_ip:8888> and continue setup.
+3. Add to HASS panel <http://pi5_ip:8088/#/dashboard>
