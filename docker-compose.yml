@@ -4,9 +4,9 @@ services:
     container_name: mosquitto
     restart: unless-stopped
     ports:
-      - "1883:1883"    # MQTT
-      - "8883:8883"    # MQTTS (secure)
-      - "9001:9001"    # WebSockets
+      - 1883:1883 # MQTT
+      - 8883:8883 # MQTTS (secure)
+      - 9001:9001 # WebSockets
     volumes:
       - ./mosquitto/config:/mosquitto/config
       - ./mosquitto/data:/mosquitto/data
@@ -15,7 +15,7 @@ services:
       resources:
         limits:
           memory: 256M
-          cpus: '0.5'
+          cpus: 0.5
   homeassistant:
     image: ghcr.io/home-assistant/home-assistant:stable
     container_name: homeassistant
@@ -29,7 +29,7 @@ services:
       resources:
         limits:
           memory: 2G
-          cpus: '2.0'
+          cpus: 2
   go2rtc:
     image: alexxit/go2rtc:latest
     container_name: go2rtc
@@ -42,25 +42,26 @@ services:
       resources:
         limits:
           memory: 256M
-          cpus: '0.5'
+          cpus: 0.5
   hass-configurator:
     image: causticlab/hass-configurator-docker:latest
     container_name: hass-configurator
     restart: unless-stopped
     ports:
-      - "3218:3218"
+      - 3218:3218
     extra_hosts:
-      - "host.docker.internal:host-gateway"
+      - host.docker.internal:host-gateway
     volumes:
       - ./homeassistant:/hass-config
     environment:
       - HC_BASEPATH=/hass-config
       - HC_HASS_API=http://host.docker.internal:8123/api/
-      - HC_HASS_API_PASSWORD=token
+      - HC_HASS_API_PASSWORD=<token>
       - HC_IGNORE_PATTERN=["*.db","*.db-shm","*.db-wal","deps","tts","__pycache__"]
     deploy:
       resources:
         limits:
           memory: 128M
+          cpus: 0.5
     depends_on:
       - homeassistant

@@ -8,12 +8,12 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - ./dockge_data:/app/data
-      - /home/pasha:/home/pasha
+      - /home/<user>:/home/<user>
     environment:
-      - DOCKGE_STACKS_DIR=/home/pasha
+      - DOCKGE_STACKS_DIR=/home/<user>
       - DOCKGE_ENABLE_CONSOLE=true
     deploy:
       resources:
         limits:
           memory: 256M
-          cpus: "0.5"
+          cpus: 0.5
