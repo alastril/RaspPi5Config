@@ -1,0 +1,95 @@
+#Add to the end of /hass-config/configuration.yaml
+recorder:
+  purge_keep_days: 30
+  commit_interval: 30
+  auto_purge: true
+  exclude:
+    domains:
+      - automation
+      - updater
+      - camera
+command_line:
+  - sensor:
+      name: "Pi 5 CPU Temperature"
+      unique_id: pi5_cpu_thermal
+      command: "cat /sys/class/thermal/thermal_zone0/temp"
+      unit_of_measurement: "°C"
+      device_class: temperature
+      state_class: measurement
+      value_template: "{{ (value | float / 1000) | round(1) }}"
+      scan_interval: 2
+#rp1 chip temp
+  - sensor:
+      name: "Pi 5 RP1 Temperature"
+      unique_id: pi5_rp1_adc_temp
+      command: "cat /sys/class/hwmon/hwmon1/temp1_input"
+      unit_of_measurement: "°C"
+      device_class: temperature
+      state_class: measurement
+      value_template: "{{ (value | float / 1000) | round(1) }}"
+      scan_interval: 2
+
+  # 3. Fan speed (RPM)
+  - sensor:
+      name: "Pi 5 Fan Speed"
+      unique_id: pi5_fan_rpm
+      command: "cat /sys/devices/platform/cooling_fan/hwmon/*/fan1_input"
+      unit_of_measurement: "RPM"
+      icon: mdi:fan
+      state_class: measurement
+      value_template: "{{ value | int }}"
+      scan_interval: 2
+
+  # 4. Cpu freq (MHz)
+  - sensor:
+      name: "Pi 5 CPU Frequency"
+      unique_id: pi5_cpu_freq
+      command: "cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq"
+      unit_of_measurement: "MHz"
+      device_class: frequency
+      state_class: measurement
+      value_template: "{{ (value | float / 1000) | round(0) }}"
+      scan_interval: 2
+
+  # 5.Wi-Fi signal (dBm)
+  - sensor:
+      name: "Pi 5 Wi-Fi Signal"
+      unique_id: pi5_wifi_signal_dbm
+      command: "awk '/wlan0/ {print int($4)}' /proc/net/wireless"
+      unit_of_measurement: "dBm"
+      device_class: signal_strength
+      state_class: measurement
+      value_template: "{{ value | int }}"
+      scan_interval: 5
+      # 7. Disk usage %
+  - sensor:
+      name: "Pi 5 Disk Used Percent"
+      unique_id: pi5_disk_used_percent
+      command: "df /config | awk 'NR==2 {gsub(\"%\",\"\",$5); print $5}'"
+      unit_of_measurement: "%"
+      icon: mdi:harddisk
+      state_class: measurement
+      value_template: "{{ value | int }}"
+      scan_interval: 60
+
+  # 8. Free disk space (GB)
+  - sensor:
+      name: "Pi 5 Disk Free"
+      unique_id: pi5_disk_free_gb
+      command: "df -B1 /config | awk 'NR==2 {print $4}'"
+      unit_of_measurement: "GB"
+      device_class: data_size
+      state_class: measurement
+      value_template: "{{ (value | float / 1073741824) | round(1) }}"
+      scan_interval: 60
+
+  # 9. Disk usage (GB)
+  - sensor:
+      name: "Pi 5 Disk Used (GB)"
+      unique_id: pi5_disk_used_gb
+      command: "df -B1 /config | awk 'NR==2 {print $3}'"
+      unit_of_measurement: "GB"
+      device_class: data_size
+      state_class: measurement
+      value_template: "{{ (value | float / 1073741824) | round(1) }}"
+      scan_interval: 60
