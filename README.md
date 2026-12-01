@@ -30,6 +30,12 @@ gpu_freq=1000
 ```
 ###### fan_temp=cpu tempreature(40000 = 40C, etc.), fan_temp0_speed=fan speed(0-no rotation, 255-max speed)
 -------------------------------------------------------------------------
+<h3>If pi5 need long time to switch off</h3>
+
+1. `sudo nano /etc/systemd/system.conf`
+2. Uncomment row: `DefaultTimeoutStopSec` and set `15s`(default 90s)
+3. `sudo systemctl daemon-reload`
+
 <h2>set static ip for pi5</h2>
 
 ```
