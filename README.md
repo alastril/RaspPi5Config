@@ -186,6 +186,7 @@ docker compose restart mosquito
 2. settings -> marketplace -> Victron MQTT Integration - install
 3. settings -> marketplace -> WebRTC Camera - install
 4. settings -> marketplace -> MQTT - install
+5. Add to the end of `/hass-config/configuration.yaml`-file all from `RaspPi5Config/HASS/config_add.yml`
    
 For all extensions during configuration set ip -> pi5_ip, ports from docker-compose.yaml file
 
