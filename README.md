@@ -177,7 +177,7 @@ docker compose restart mosquito
 <h2>go2rtc config</h2>
 
 1. got to <http://ip_pi5:1984/config.html>
-2. add from file `go2rtc config.yaml` part `#go2rtc server config` (this config for one device with 2 cameras) to editor, save and restart
+2. add from file `go2rtc/go2rtc config.yaml` part `#go2rtc server config` (this config for one device with 2 cameras) to editor, save and restart
 3. After previous steps, in main page you shoud able to see two row with okam_cam1 and okam_cam2. click on "stream" see video.
 
 <h4>Home Assistant config</h4>
@@ -207,6 +207,13 @@ For all extensions during configuration set ip -> pi5_ip, ports from docker-comp
 
 <h2>Dozzle</h2>
 
-1. Copy `RaspPi5Config/Dozzle/docker-compose.yml` to adguard folder for example `dozzle` or you can log in to `Dockge` and create new Stack by copy all from `docker-compose.yml`.
+1. Copy `RaspPi5Config/Dozzle/docker-compose.yml` to dozzle folder for example `dozzle` or you can log in to `Dockge` and create new Stack by copy all from `docker-compose.yml`.
 2. Go to <http://pi5_ip:8888> and continue setup.
 3. Add to HASS panel <http://pi5_ip:8088/#/dashboard>
+
+<h2>Beszel</h2>
+
+1. Copy `RaspPi5Config/Beszel/docker-compose.yml` to Beszel folder for example `beszel` or you can log in to `Dockge` and create new Stack by copy all from `docker-compose.yml`.
+2. Go to <http://pi5_ip:8090> and continue setup.
+3. Press `Add system`.  Host / IP: `/beszel_socket/beszel.sock`. Copy ssh-key/token to `docker-compose.yml`(beszel-agent -> environment -> KEY= <ssh-key>,  TOKEN=<token>).
+4. Rebuild containers: `docker compose up -d`
