@@ -9,6 +9,7 @@ recorder:
       - updater
       - camera
 command_line:
+  #CPU Temperature
   - sensor:
       name: "Pi 5 CPU Temperature"
       unique_id: pi5_cpu_thermal
