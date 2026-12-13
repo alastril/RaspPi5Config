@@ -122,6 +122,22 @@ Match User sftpuser
     AllowTcpForwarding no
     X11Forwarding no
 ```
+
+<h2>yt-dlp - video downloader</h2>
+
+Install:
+1. `sudo curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o /usr/local/bin/yt-dlp`
+2. `sudo chmod a+rx /usr/local/bin/yt-dlp`
+3. `sudo yt-dlp -U` --- update yt-dlp
+
+commads for download(it will download there where you run it if not set path):
+1. best video and sound with unique name: `sudo yt-dlp -o "%(timestamp>%Y-%m-%d_%H-%M-%S)s - %(title)s.%(ext)s" "URL"`
+2. best video and sound: `sudo yt-dlp "URL"`
+3. format list: `sudo yt-dlp -F "URL"`
+4. get only audio: `sudo yt-dlp -x "URL"` </br>
+   -P "~/name_folder" - path variable
+-----
+
 <h2>waydroid install</h2>
 
 install pi-apps: `wget -qO- https://raw.githubusercontent.com/Botspot/pi-apps/master/install | bash` </br>
