@@ -56,7 +56,7 @@ services:
     environment:
       - HC_BASEPATH=/hass-config
       - HC_HASS_API=http://host.docker.internal:8123/api/
-      - HC_HASS_API_PASSWORD=<token>
+      - HC_HASS_API_PASSWORD=<generated_user_long_term_token_hass>
       - HC_IGNORE_PATTERN=["*.db","*.db-shm","*.db-wal","deps","tts","__pycache__"]
     deploy:
       resources:
