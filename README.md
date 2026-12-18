@@ -243,4 +243,10 @@ For all extensions during configuration set ip -> pi5_ip, ports from docker-comp
 4. Install for PC - SyncTrayzor v2 fron off site(<https://github.com/GermanCoding/SyncTrayzor/releases>)
 5. On pi5 <http://pi5_ip:8384/> `add remote device`, get id from Syncthing on PC(Actions->Show ID), and sync.
 6. For HASS backups: on pi5 Syncthing `Add folder`, and use path from `volume` in `docker-compose.yml` (`/ha-backups`). In tab `Sharing` chose you pc syncthing. In tab `Advanced` select `Folder type`->`Send only`. After few seconds on pc you will get folder-sync message, press accept and chose a folder for HASS backups. For `sync`(sharing files both sides) folder do the same except `folder type` - `Send & Receive`.
-7. `sudo chown -R 1000:1000 /home/<user>/smarthome/homeassistant/backups` - give rights to Syncthing create files(it's need for Syncthing work properly, it will not change any files in this folder, just create his own files for marking).
+7. `sudo chown -R 1000:1000 /home/<user>/smarthome/homeassistant/backups` - give rights to Syncthing create files(it's need for Syncthing work properly, it will not change any files in this folder, just create his own files for marking).р2
+
+<h2>Shelly plug</h2>
+
+1. Go to `http://192.168.33.1` and add wifi connection.
+2. Go to HASS `settings->devices and services`, it will automaticly see shelly plug or add manually.
+3. Go to `Victron MQTT Integration` and use ip:port,username,password for MQTT integration in Shelly(settings->mqtt). `Connection type` -> `TLS no validation`.
