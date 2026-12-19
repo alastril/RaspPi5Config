@@ -5,7 +5,7 @@ let HASS_TOKEN= "<HASS_token>";
 let GRID_OFF_VOLT = 170;                                  // voltage for disconnection (v)
 let GRID_ON_VOLT = 195;                                   // normal voltage for connection (v)
 let RESTORE_DELAY_SEC = 180;                              // deley before connect (sec)
-let HASS_CHECK_SEC=30000
+let HASS_CHECK_SEC=20000
 // =================
 
 let hassAlive = true;
@@ -17,7 +17,7 @@ let subscribed = false;
 let topicKeepalive = "R/" + VRM_ID + "/keepalive"; //vrm topic keepalive
 let topicGridV = "N/" + VRM_ID + "/multi/+/Ac/In/1/L1/V"; //vrm voltage topic
 
-// 1. Check Home Assistant every 30 sec
+// 1. Check Home Assistant every 20 sec
 Timer.set(HASS_CHECK_SEC, true, function () {
   Shelly.call("HTTP.Request", {
     method: "GET",
