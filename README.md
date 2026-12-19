@@ -48,9 +48,9 @@ gpu_freq=1000
 <h2>router config</h2>
 
 - chanell -> 1, 6 or 11 (need for stable wifi connection)
-- Channel Width -> 20МГц (need for stable wifi connection)
+- Channel Width -> 20mHz (need for stable wifi connection)
 - add port forwarding 2222 to 22 for pi5 ip (need for sftp)
-- add port forwarding 8124 to 8123 for pi5 ip (need for HomeAssistant)
+- add port forwarding 8124(or leave the same 8123) to 8123 for pi5 ip (need for HomeAssistant)
 
 ```
 sudo nmcli connection modify "$(nmcli -t -f NAME connection show --active | head -n1)" 802-11-wireless.powersave 2 (disable powersave wifi module)
@@ -240,13 +240,16 @@ For all extensions during configuration set ip -> pi5_ip, ports from docker-comp
 1. `mkdir -p /home/<user>/syncthing/config /home/<user>/sync` (`/home/<user>/sync` - folder for sync files with pc/phone)
 2. Copy `RaspPi5Config/Syncthing/docker-compose.yml` to Syncthing folder for example `syncthing` or you can log in to `Dockge` and create new Stack by copy all from `docker-compose.yml`.
 3. Go to <http://pi5_ip:8384/> and register user.
-4. Install for PC - SyncTrayzor v2 fron off site(<https://github.com/GermanCoding/SyncTrayzor/releases>)
+4. Install for PC - SyncTrayzor v2 from off site(<https://github.com/GermanCoding/SyncTrayzor/releases>)
 5. On pi5 <http://pi5_ip:8384/> `add remote device`, get id from Syncthing on PC(Actions->Show ID), and sync.
 6. For HASS backups: on pi5 Syncthing `Add folder`, and use path from `volume` in `docker-compose.yml` (`/ha-backups`). In tab `Sharing` chose you pc syncthing. In tab `Advanced` select `Folder type`->`Send only`. After few seconds on pc you will get folder-sync message, press accept and chose a folder for HASS backups. For `sync`(sharing files both sides) folder do the same except `folder type` - `Send & Receive`.
 7. `sudo chown -R 1000:1000 /home/<user>/smarthome/homeassistant/backups` - give rights to Syncthing create files(it's need for Syncthing work properly, it will not change any files in this folder, just create his own files for marking).р2
 
 <h2>Shelly plug</h2>
 
-1. Go to `http://192.168.33.1` and add wifi connection.
-2. Go to HASS `settings->devices and services`, it will automaticly see shelly plug or add manually.
-3. Go to `Victron MQTT Integration` and use ip:port,username,password for MQTT integration in Shelly(settings->mqtt). `Connection type` -> `TLS no validation`.
+1. Connect to wifi shelly plug access point.
+2. Go to `http://192.168.33.1` and add wifi router connection.
+3. Go to HASS `settings->devices and services`, it will automaticly see shelly plug or add manually.
+4. Go to `Victron MQTT Integration` and use ip:port,username,password for MQTT integration in Shelly(settings->mqtt). `Connection type` -> `TLS no validation`.
+5. Add scripts from `RaspPi5Config/Shelly`. 1st - for working with victron cerbo gx if connection with HASS lost. 2nd - undervoltage protection.
+6. Generate SSH-token in `hass_user_profile -> security -> create token`. Use it for 1st script.
