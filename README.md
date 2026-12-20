@@ -155,6 +155,14 @@ sudo nano /boot/firmware/cmdline.txt
 ```
 This need for `docker stats`. At the end of file, same row, whitespace, add, then reboot:</br>
 	`cgroup_enable=cpuset cgroup_enable=memory cgroup_memory=1`
+<h5>Useful docker commands:</h5>
+
+- `docker stats --no-stream` //get current containers statistic
+- `docker inspect <container_name> --format 'OOMKilled: {{.State.OOMKilled}} | ExitCode: {{.State.ExitCode}} | StartedAt: {{.State.StartedAt}}'` //check if container was killed by docker and when
+- `docker compose down -v` //stop all containers from docker-compose.yaml and unmount volumes
+- `docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Image}}"` // get all containers names/status/images data
+
+	
 <h2>Home Assistant</h2>
 
 ```
