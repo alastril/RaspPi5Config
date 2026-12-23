@@ -6,10 +6,28 @@ let EVENT_HAPEN = false; // if voltage bad
 let TIMER_CHECK_SEC=2000; // check grid voltage every 2 sec
 let COUNT_LIMIT=30; // if 60sec (TIMER_CHECK_SEC * COUNT_LIMIT)  stable voltage then switch on
 let countPass=0; // counter of limit
+let SHUTDOWN_START_HOUR = 0;    // shutdown start (24 format)
+let SHUTDOWN_END_HOUR = 6;  // shutdown end (24 format)
+
+function isNightTime() {
+  let sys = Shelly.getComponentStatus("sys");
+  if (!sys || !sys.time) return false;
+  let hour = parseInt(sys.time.split(":")[0], 10);
+  return (hour >= SHUTDOWN_START_HOUR && hour < SHUTDOWN_END_HOUR);
+}
 
 Timer.set(TIMER_CHECK_SEC, true, function () {
   let sw = Shelly.getComponentStatus("switch", 0);
   //print("Grid: "+ sw.voltage +","+ EVENT_HAPEN +","+  sw.output); //debug
+  if (isNightTime()) {
+    countPass = 0;
+    EVENT_HAPEN === true;
+    if (sw.output === true) {
+      print("Night mode: turning off");
+      Shelly.call("Switch.Set", { id: 0, on: false });
+    }
+    return;
+  }
   if (sw && typeof sw.voltage === "number") {
     if ((sw.voltage < MIN_VOLT || sw.voltage > MAX_VOLT) && sw.output === true) { //if bad voltage then switch off
       print("Grid bad: "+ sw.voltage);
