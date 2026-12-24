@@ -1,6 +1,6 @@
 let MIN_VOLT = 175; // switch off, if voltage < 175 v
 let MAX_VOLT = 265; // switch off, if voltage > 265 v
-let SWITCH_ON_MIN_VOLT = 185; // switch on, if voltage >= 185 v
+let SWITCH_ON_MIN_VOLT = 195; // switch on, if voltage >= 185 v
 let SWITCH_ON_MAX_VOLT = 255; // switch on, if voltage <= 255 v
 let EVENT_HAPEN = false; // if voltage bad
 let TIMER_CHECK_SEC=2000; // check grid voltage every 2 sec
@@ -13,7 +13,12 @@ function isNightTime() {
   let sys = Shelly.getComponentStatus("sys");
   if (!sys || !sys.time) return false;
   let hour = parseInt(sys.time.split(":")[0], 10);
-  return (hour >= SHUTDOWN_START_HOUR && hour < SHUTDOWN_END_HOUR);
+  if(SHUTDOWN_START_HOUR > SHUTDOWN_END_HOUR) {
+    return (hour >= SHUTDOWN_START_HOUR || hour < SHUTDOWN_END_HOUR);
+  }
+  else if(SHUTDOWN_START_HOUR < SHUTDOWN_END_HOUR){
+    return (hour >= SHUTDOWN_START_HOUR && hour < SHUTDOWN_END_HOUR)
+  }
 }
 
 Timer.set(TIMER_CHECK_SEC, true, function () {
@@ -21,7 +26,7 @@ Timer.set(TIMER_CHECK_SEC, true, function () {
   //print("Grid: "+ sw.voltage +","+ EVENT_HAPEN +","+  sw.output); //debug
   if (isNightTime()) {
     countPass = 0;
-    EVENT_HAPEN === true;
+    EVENT_HAPEN = true;
     if (sw.output === true) {
       print("Night mode: turning off");
       Shelly.call("Switch.Set", { id: 0, on: false });
