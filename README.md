@@ -90,6 +90,7 @@ pi-under-pressure --duration 10m -V
 sudo apt update && sudo apt install -y stress-ng glmark2-es2-wayland
 stress-ng --cpu 4 --cpu-method matrixprod --timeout 600s & vblank_mode=0 glmark2-es2-wayland  -s 2524x2440  --run-forever
 killall stress-ng        --->> stop test
+watch -n 1 vcgencmd pmic_read_adc  ---> watch real time pi5 consumption current and voltage
 ```
 <h2>SFTP</h2>
 
