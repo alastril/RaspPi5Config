@@ -1,4 +1,4 @@
-let MIN_VOLT = 175; // switch off, if voltage < 175 v
+let MIN_VOLT = 185; // switch off, if voltage < 175 v
 let MAX_VOLT = 265; // switch off, if voltage > 265 v
 let SWITCH_ON_MIN_VOLT = 195; // switch on, if voltage >= 185 v
 let SWITCH_ON_MAX_VOLT = 255; // switch on, if voltage <= 255 v
