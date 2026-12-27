@@ -2,7 +2,7 @@
 let HASS_URL = "http://ip_ha:posr_ha/api/"; // ip HASS
 let VRM_ID = "c0619zb4f123";                       // Cerbo GX (vrm portal ID)
 let HASS_TOKEN= "<HASS_token>";
-let GRID_OFF_VOLT = 175;                                  // voltage for disconnection (v)
+let GRID_OFF_VOLT = 185;                                  // voltage for disconnection (v)
 let GRID_ON_VOLT = 195;                                   // normal voltage for connection (v)
 let RESTORE_DELAY_SEC = 180;                              // deley before connect (sec)
 let HASS_CHECK_SEC=20000  // 2sec
