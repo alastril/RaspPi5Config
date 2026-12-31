@@ -2,9 +2,9 @@
 let HASS_URL = "http://ip_ha:posr_ha/api/"; // ip HASS
 let VRM_ID = "c0619zb4f123";                       // Cerbo GX (vrm portal ID)
 let HASS_TOKEN= "<HASS_token>";
-let GRID_OFF_VOLT = 185;                                  // voltage for disconnection (v)
-let GRID_ON_VOLT = 195;                                   // normal voltage for connection (v)
-let RESTORE_DELAY_SEC = 180;                              // deley before connect (sec)
+let GRID_MIN_VOLT = 185;                                  // voltage for disconnection (v)
+let GRID_MAX_VOLT = 255;                                   // normal voltage for connection (v)
+let RESTORE_DELAY_SEC = 240;                              // deley before connect (sec)
 let HASS_CHECK_SEC=20000  // 2sec
 // =================
 
@@ -12,7 +12,6 @@ let hassAlive = true;
 let failCount = 0;
 let gridVoltage = null;
 let gridOkSince = null;
-let subscribed = false;
 
 let topicKeepalive = "R/" + VRM_ID + "/keepalive"; //vrm topic keepalive
 let topicGridV = "N/" + VRM_ID + "/multi/+/Ac/In/1/L1/V"; //vrm voltage topic
@@ -62,18 +61,16 @@ Timer.set(HASS_CHECK_SEC, true, function () {
 
 // 2. Subscribtion on Cerbo GX topics (input voltage)
 function initMqtt() {
-  if (MQTT.isConnected() && !subscribed) {
+  if (MQTT.isConnected()) {
+    gridVoltage = null; // if delay before package reciving
     MQTT.subscribe(topicGridV, function (topic, message) {
       try {
         let data = JSON.parse(message);
-        if (data && typeof data.value === "number") {
-          gridVoltage = data.value;
-          if (!hassAlive) gridCheckState();
-        }
-      } catch (e) {}
+        gridVoltage = data!=null && typeof data.value === "number" ? data.value : 0;
+        if (!hassAlive) gridCheckState();
+      } catch (e) { print("Error:" + e);}
     });
-    subscribed = true;
-  }
+      }
 }
 
 
@@ -93,11 +90,10 @@ function gridCheckState() {
   }
 
   // Check acceptable grid voltage
-  let hasGrid = (gridVoltage !== null && gridVoltage >= GRID_ON_VOLT);
-  let gridLost = (gridVoltage !== null && gridVoltage < GRID_OFF_VOLT);
+  let hasGrid = (gridVoltage !== null && gridVoltage >= GRID_MIN_VOLT && gridVoltage <=GRID_MAX_VOLT);
 
   // A) IF grid off, switch off
-  if (gridLost) {
+  if (!hasGrid) {
     gridOkSince = null;
     if (sw.output === true) {
       print("[Victron] Switch off! Voltage: " + gridVoltage + " V");
@@ -116,7 +112,7 @@ function gridCheckState() {
       print("[Victron] Grid stable! (" + gridVoltage + " V)");
       Shelly.call("Switch.Set", { id: 0, on: true });
     }
-  } else { gridOkSince = null; }
+  } else {gridOkSince = null; }
 }
 
 MQTT.setConnectHandler(initMqtt);
